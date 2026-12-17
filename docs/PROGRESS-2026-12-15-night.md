@@ -191,3 +191,9 @@ python3 /root/autodl-tmp/remote_serve_native.py
   - **Profile S（单流）**：`OFFLOAD_GB=30 MAX_LEN=4096 GEMV=1` + `--compilation-config {"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1,2]} --max-num-seqs 4 --gpu-memory-utilization 0.94 --kv-cache-memory 536870912 --max-num-batched-tokens 512 --cpu-offload-params ngram_embedding --speculative-config {"method":"mtp","num_speculative_tokens":1}` → 单流 18~23 tok/s；注意启动在显存边缘（偶发 capture OOM，失败可把 kv 降到 384~448MiB 或再加一个 offload 层）
   - **Profile T（吞吐）**：`OFFLOAD_GB=26 MAX_LEN=4096 GEMV=1` + `--compilation-config {"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1,2,4,8]} --max-num-seqs 8 --gpu-memory-utilization 0.94 --kv-cache-memory 1073741824 --max-num-batched-tokens 512 --speculative-config {"method":"mtp","num_speculative_tokens":1}` → n=8 聚合 26.9 tok/s，单流 12~14
 - 观察：Profile S 下长上下文 prefill 明显慢于 Profile T（3266 token 89s vs 26s），原因未查明（可能与 capture 尺寸/显存紧张有关，待查）
+
+## 补充（01:00 前后）：prefill 慢的原因与 Profile T 调稳
+- Profile T 用 offload 26 时显存贴边（偶发 capture OOM）；改 **OFFLOAD_GB=28**（实际 offload 28.05GiB，GPU 权重 27.92GiB）后稳定：kv 1GiB + capture [1,2,4,8] + max-num-seqs 8 + max-num-batched-tokens 512 可启动
+- Profile T(offload28) 实测：单流 12.6~15.1 tok/s；prefill 202 tok 2.5s / 1152 tok 9.6s；并发 n=2 22.1 / n=4 26.9 / n=8 聚合 28.4 tok/s
+- **prefill 慢与显存余量有关**：Profile S（选择性 offload，只剩 ~200MB 余量）prefill 202 tok 5.8s / 1152 tok 31s；Profile T(offload28，~2.3GB 余量) 只需 2.5s / 9.6s。T 把 max-num-batched-tokens 加到 1024 后 prefill 又变慢（202 tok 6.2s / 1152 tok 30.5s）——推测 chunk 变大后激活峰值吃掉余量，torch_musa 分配器反复向驱动申请/释放导致变慢。结论：**512 chunk + 约 2GB 以上余量** 是 prefill 快的关键
+- 最终推荐（默认）：**Profile T(offload28, batched 512)**；纯单流长输出可用 Profile S（decode 19~23 tok/s 但 prefill 慢约 3 倍、并发不涨）
