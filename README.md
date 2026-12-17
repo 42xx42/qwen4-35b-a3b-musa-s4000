@@ -1,0 +1,76 @@
+# Qwen4-35B-A3B on Moore Threads MUSA (MTT S4000 48GB)
+
+把 **Qwen4-35B-A3B-FP8**（MoE，40 层，256 专家 top-8，带 PLE n-gram 表 + QSA 稀疏注意力 + GDN 线性注意力 + HyperConnection）在单张 **MTT S4000 48GB**（MUSA 5.2.0，cap 22）上用 **vLLM-MUSA** 跑通并调优的完整记录。
+
+> 硬件：AutoDL MTT S4000 48GB（47.9 GiB 可用），驱动 5.2.0-server
+> 软件：vLLM `0.29.1.dev0+g98dff2a.d20260926`（vLLM-MUSA）、Triton 3.2（MUSA 后端）、torch_musa 2.11、TileLang（`/opt/tilelang_only`）
+> 模型：`Qwen4-35B-A3B-FP8`（33 分片，56 GiB）→ 本方案转成 **INT8 channelwise**（compressed-tensors，60.3GB 含 scale），MoE 走 **TileLang INT8** 后端
+
+## 结果一览
+
+| 阶段 | 单流稳态 | 备注 |
+|---|---|---|
+| 基线（eager, offload 16, 无 GEMV） | ~5.4 tok/s | 首次跑通 |
+| + MUSA INT8 小 M GEMV 内核 | ~6.9 tok/s | `VLLM_MUSA_INT8_MOE_GEMV=1`、`VLLM_MUSA_INT8_LINEAR_M1_GEMV=1` |
+| + cudagraph（`mode=0` + `FULL_DECODE_ONLY`） | **11.5–13.3 tok/s** | 绕开 torch.compile 的 dynamo bug，直接捕获 eager 图 |
+| + MTP 投机解码（`method=mtp`, 1 token） | **14.8–18.6 tok/s** | 接受率 ~70%（206/295） |
+
+并发（spec=2, max-num-seqs=4, capture [1,2,4]）：n=1 13.6、n=2 聚合 19.9、n=4 聚合 17.6 tok/s。
+
+质量抽测（greedy, temp=0）：`The capital of France is` → `Paris...`；`2+3=` → `5`；计数 1..50 正确；needle `7391` 正确；中文 `北京...`；段落连贯。
+注意：QSA topk 只在上下文超过 `indexer_budget=2048` token 后才真正筛选块，长上下文正确性**尚未测**（见"待办"）。
+
+## 为什么这么折腾（关键坑）
+
+1. **FP8 MoE 在 S4000 上跑不了**：Triton-MUSA 在 cap 22 上 FP8 `tl.dot` 的代码生成是坏的（IR 里 `__mt_tt_e4m3_to_f32` 无参数调用 + libdevice.bc 无该符号 → lld 报 `R_MTGPU_REL32_DWORD ... recompile with -fPIC`）；TileLang FP8 MoE 只支持 channelwise，checkpoint 是 128×128 blockwise。→ 把 routed experts（31488 个张量，其余线性层原本就是 BF16）逐分片转成 **INT8 channelwise**（`tools/remote_convert_int8_v2.py`），走 `TileLangInt8Experts`。
+2. **MUSA 设备端 FP8→BF16 cast 是坏的**（静默出垃圾值）→ PLE n-gram 反量化改 256 项 uint8 LUT（`patches/remote_patch_ple_lut.py`）。
+3. **MUSA 不支持 fp8 的 index_select / embedding** → uint8 视图查表再 view 回 fp8（`patches/remote_patch_ple_embed.py`）。
+4. **`torch.ops._C` 没有 topk 算子**（`cooperative_topk` / `persistent_topk` 是 CUDA 专属）→ `_qsa_topk_torch` 用 torch.topk 回退（`patches/remote_patch_qsa_topk.py`）。
+5. **Triton 3.2(MUSA) 缺 `tl.gather` / `tl.extra.cuda`** → QSA metadata 切纯 torch 路径（`patches/remote_patch_qsa.py`）；`typing_patch.py` 里加 `triton.language.extra.cuda` 空 shim（`patches/remote_patch_triton.py`）。
+6. **MUSA 不支持 UVA D2H**：`--cpu-offload-gb` 下 PLE 分片加载的 `copy_` 报 `operation not permitted` → host→host 拷贝（`patches/remote_patch_ple.py`）。
+7. **`--enforce-eager` 必须**（torch.compile/dynamo 在 MUSA 报 `__objclass__` bug）；但 **cudagraph 可以用 `mode=0`（不编译）直接捕获 eager**：`--compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY",...}'`。
+8. **`torch.isfinite` 不能被 MUSA graph 捕获**（`operation not permitted when stream is capturing`）→ QSA topk 回退里改成 `vals > -1e30`（`patches/remote_fix_topk2.py`）。
+9. **cudagraph 显存紧**：必须 `--cpu-offload-gb 24`（实际 offload 24.12 GiB，GPU 权重 30.64 GiB）+ `--gpu-memory-utilization 0.94~0.95` + `--kv-cache-memory 1073741824`（1 GiB），否则图捕获或 KV 分配 OOM。
+10. **MTP 投机解码**：draft 模型走 MRoPE 分支时 `_norm_rope` 里 `pos_rows[axis]`（tuple + `tl.static_range`）在 Triton 3.2(MUSA) 报 `unsupported tensor index: constexpr[0]` → 把三轴显式展开（`patches/remote_patch_pre_indexer.py`）。
+11. 其它：checkpoint 是多模态版，只跑语言模型 → `patches/remote_patch_q4mapper.py` 丢弃 `model.visual.*`；架构名 `Qwen4MoeForConditionalGeneration` → 用 `model_type=qwen4_exp` / `architectures=["Qwen4ExpForCausalLM"]` 的配置目录（`tools/remote_make_q4exp_dir.py` 等价物见 docs）。
+
+## 目录结构
+
+```
+docs/PROGRESS-2026-12-15-night.md   完整过程记录（含每天的进展、命令、踩坑、数值）
+patches/                            远程补丁脚本（在实例上 python3 执行，均带 anchor 检查/幂等）
+tools/                              启动/压测/质量测试/权重转换/源码拉取脚本
+  remote_serve_native.py            启动 vLLM（环境变量控制 OFFLOAD_GB/MAX_LEN/GEMV/EAGER/EXTRA_ARGS/SERVE_LOG）
+  remote_bench2.py / remote_bench_conc.py / remote_quality.py
+  remote_convert_int8_v2.py         FP8 blockwise → INT8 channelwise 逐分片转换
+  s4000_conn.example.py             SSH 连接模板（不含密码）
+reference/vllm_src/                 已打补丁后的关键源码快照（qwen4_exp、GDN、TileLang MoE 等）
+```
+
+## 快速复现
+
+1. 准备（AutoDL S4000 实例，MUSA 5.2.0 镜像，vLLM-MUSA `0.29.1.dev0+g98dff2a.d20260926`）：
+   - `PYTHONPATH=/opt/tilelang_only`；`libz3.so.4.15` 拷到 `/usr/lib/x86_64-linux-gnu/`
+   - 权重目录 `/root/autodl-tmp/qwen4-fp8`（原 FP8），转换：`python3 tools/remote_convert_int8_v2.py`（约 10 分钟，原地改写分片 + index + config；备份 `.fp8bak`）
+   - 配置目录 `/root/autodl-tmp/qwen4-vllm`：config.json 改 `model_type=qwen4_exp`、`architectures=["Qwen4ExpForCausalLM"]`，其余文件软链到 `qwen4-fp8`
+2. 打补丁（按顺序）：`remote_patch_q4mapper.py`、`remote_patch_ple.py`、`remote_patch_ple_ct.py`、`remote_patch_ple_embed.py`、`remote_patch_ple_lut.py`、`remote_patch_qsa.py`、`remote_patch_qsa_topk.py`、`remote_fix_topk2.py`、`remote_patch_triton.py`、`remote_patch_pre_indexer.py`（可选 `remote_patch_prof.py` 分段计时，env `Q4_PROF=1`）
+3. 启动：
+```bash
+EAGER=0 OFFLOAD_GB=24 MAX_LEN=2048 GEMV=1 \
+EXTRA_ARGS='--compilation-config {"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1,2,4]} --max-num-seqs 4 --gpu-memory-utilization 0.94 --kv-cache-memory 1073741824 --speculative-config {"method":"mtp","num_speculative_tokens":1}' \
+python3 /root/autodl-tmp/remote_serve_native.py
+```
+初始化约 3.5 分钟（主模型加载 ~55s + 捕获 2 图 + draft 模型加载 + draft 图捕获）。tokenizer 无 chat template，用 `/v1/completions`。
+
+## 待办（下一步）
+
+1. **长上下文 QSA 正确性**：`MAX_LEN=4096` + prompt >2048 token（> block_topk=512 blocks×4），验证稀疏筛选是否正确（目前只测了 ≤2048 的短上下文）。
+2. **并发**：n=4 聚合反而低于 n=2（17.6 vs 19.9）的原因；试 `max-num-seqs 8` + `cudagraph_capture_sizes` 加 8。
+3. **继续压 kernel**：cudagraph 后每步 ~55–75 ms，离带宽上限（~4.3 ms/token @768GB/s、激活权重 ~3.3GB）还差 ~15x。剖析（eager, 16 步平均，每步 152ms）：mlp(MoE+shared) 62.5ms、attn_full(QSA,10层) 27ms、attn_linear(GDN,30层) 24ms、hc mix 36.5ms、ple 3.3ms。剩余空间在 MUSA 上的 MoE GEMV / QSA / GDN / hc kernel 实现。
+4. 参考：社区另有一份 INT4 W4A16 方案（`flyiot/Qwen4-35B-A3B-INT4-MUSA`，单流 7.6 tok/s），其 QSA topk 回退有复读 bug；本方案未复现该复读。
+
+## 声明
+
+- 原始权重来自 HuggingFace；本仓库只含脚本、补丁与文档，不含权重。
+- 仓库不含任何账号凭据/Token（`tools/s4000_conn.example.py` 为占位模板）。
+- 依赖的 vLLM 源码为 Apache-2.0，`reference/vllm_src/` 为打补丁后的快照，仅作对照参考。

@@ -1,0 +1,3174 @@
+{
+  "gpt2": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.4",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.4",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen2-7B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "whisper-small": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "whisper-large": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "whisper-large-v3": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "bge-base-en-v1.5": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.4",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.4",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen2.5-VL-3B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "ms-marco-MiniLM-L6-v2": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.4",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.4",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "bge-m3": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-8B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-Embedding-0.6B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.4",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.4",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "blip2-opt-2.7b": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen2-VL-7B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "GLM-4.6V-Flash": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "e5-mistral-7b-instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-30B-A3B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Mistral-7B-v0.1": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "llava-1.5-7b-hf": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Mixtral-8x7B-v0.1": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen2.5-Omni-7B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "granite-3.0-2b-base": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3.5-27B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3.5-397B-A17B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Nanbeige4.1-3B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Step-3.5-Flash": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.7",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.7",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "DeepSeek-OCR": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "DeepSeek-R1-Distill-Llama-70B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.7",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.7",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "QwQ-32B-Preview": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Olmo-3-7B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-Coder-Next": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.7",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.7",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Mamba-Coderstral-7B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Mamba-Codestral-7B-v0.1": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "SmolVLM2-2.2B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "glm-4-9b-chat-hf": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen2.5-VL-7B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen2.5-VL-72B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.8",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.8",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-14B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.6",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-VL-8B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-VL-30B-A3B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3.5-35B-A3B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "FLM-2-52B-Instruct-2407": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.8",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.8",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen2.5-72B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.8",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.8",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=8",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "chatglm2-6b": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "LFM2-24B-A2B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.7",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.7",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen2.5-7B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-30B-A3B-GPTQ-Int4": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-Embedding-8B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.45",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=64",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-Omni-30B-A3B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.7",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.7",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "GLM-4.6": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.5",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-Next-80B-A3B-Instruct": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "MiniMax-M2.5": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "VLLM_USE_BREAKABLE_CUDAGRAPH": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]",
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\"}"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "VLLM_USE_BREAKABLE_CUDAGRAPH": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]",
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\"}"
+      ]
+    }
+  },
+  "deepseek-vl2-small": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "MiniMax-VL-01": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.55",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=4"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3.6-35B-A3B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "PYTORCH_MUSA_ALLOC_CONF": "expandable_segments:False",
+        "VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.80",
+        "--served-model-name=Model",
+        "--max_num_seqs=1",
+        "--max_model_len=10240",
+        "--max-num-batched-tokens=10240",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA",
+        "--generation-config=vllm",
+        "--override-generation-config={\"temperature\":0}",
+        "--default-chat-template-kwargs={\"enable_thinking\":false}",
+        "--disable-custom-all-reduce",
+        "--speculative-config={\"method\":\"mtp\",\"num_speculative_tokens\":4}"
+      ],
+      "graph": [
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[5,10,15,20],\"max_cudagraph_capture_size\":20}"
+      ],
+      "default_graph": true,
+      "language_only": {
+        "args_add": [
+          "--language-model-only"
+        ],
+        "replace_args": {
+          "--gpu-memory-utilization": "0.80",
+          "--max_model_len": "10240",
+          "--max-num-batched-tokens": "10240"
+        },
+        "graph": [
+          "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[5,10,15,20],\"max_cudagraph_capture_size\":20}"
+        ],
+        "by_concurrency": {
+          "1": {
+            "num_speculative_tokens": 4,
+            "cudagraph_capture_sizes": [
+              5
+            ],
+            "max_cudagraph_capture_size": 5
+          },
+          "2": {
+            "num_speculative_tokens": 3,
+            "cudagraph_capture_sizes": [
+              4,
+              8
+            ],
+            "max_cudagraph_capture_size": 8
+          },
+          "3": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3,
+              6,
+              9
+            ],
+            "max_cudagraph_capture_size": 9
+          },
+          "4": {
+            "num_speculative_tokens": 1,
+            "cudagraph_capture_sizes": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "max_cudagraph_capture_size": 8
+          },
+          "4_k2": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "max_cudagraph_capture_size": 12
+          }
+        }
+      },
+      "bench": {
+        "input_len": 2048,
+        "output_len": 2048,
+        "num_prompts": 10,
+        "num_prompts_c4": 16,
+        "num_warmups": 4,
+        "ignore_eos": true,
+        "temperature": 0
+      },
+      "mm_bench": {
+        "output_len": 512,
+        "num_prompts": 16,
+        "num_prompts_c4": 16,
+        "num_warmups": 2,
+        "ignore_eos": true,
+        "temperature": 0
+      },
+      "multimodal": {
+        "by_concurrency": {
+          "4": {
+            "num_speculative_tokens": 1,
+            "cudagraph_capture_sizes": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "max_cudagraph_capture_size": 8
+          },
+          "1": {
+            "num_speculative_tokens": 4,
+            "cudagraph_capture_sizes": [
+              5
+            ],
+            "max_cudagraph_capture_size": 5
+          }
+        }
+      }
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3-ASR-1.7B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=1",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=1"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3.5-35B-A3B-INT8": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "MiniMax-M2.7": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "VLLM_USE_BREAKABLE_CUDAGRAPH": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]",
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\"}"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "VLLM_USE_BREAKABLE_CUDAGRAPH": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]",
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\"}"
+      ]
+    }
+  },
+  "MiniMax-M3": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "VLLM_USE_BREAKABLE_CUDAGRAPH": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=128",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]",
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\"}"
+      ]
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "VLLM_USE_BREAKABLE_CUDAGRAPH": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.9",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=32",
+        "--block-size=128",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]",
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\"}"
+      ]
+    }
+  },
+  "Qwen3.6-35B-A3B-INT8": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "MTHREADS_VISIBLE_DEVICES": "0,1,2,3",
+        "LD_LIBRARY_PATH": "/usr/local/lib/python3.10/dist-packages/torch/lib:/usr/local/lib/python3.10/dist-packages/torch_musa/lib:/usr/local/lib/python3.10/dist-packages/z3/lib:/usr/local/lib/python3.10/dist-packages/tvm_ffi/lib:/usr/local/musa/lib:/usr/local/musa-5.2.0/lib:/usr/lib/x86_64-linux-gnu:/opt/tilelang_only/tilelang/lib:/opt/tilelang_only",
+        "VLLM_NCCL_SO_PATH": "/usr/local/musa/lib/libmccl.so",
+        "VLLM_USE_LITECCL": "0",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "TORCH_MUSA_ARCH_LIST": "22",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "VLLM_DISABLE_COMPILE_CACHE": "0",
+        "PYTORCH_MUSA_ALLOC_CONF": "expandable_segments:False",
+        "VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.80",
+        "--served-model-name=Model",
+        "--max_num_seqs=1",
+        "--max_model_len=10240",
+        "--max-num-batched-tokens=10240",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA",
+        "--generation-config=vllm",
+        "--override-generation-config={\"temperature\":0}",
+        "--default-chat-template-kwargs={\"enable_thinking\":false}",
+        "--disable-custom-all-reduce",
+        "--speculative-config={\"method\":\"mtp\",\"num_speculative_tokens\":4}"
+      ],
+      "graph": [
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[5,10,15,20],\"max_cudagraph_capture_size\":20}"
+      ],
+      "default_graph": true,
+      "language_only": {
+        "args_add": [
+          "--language-model-only"
+        ],
+        "replace_args": {
+          "--gpu-memory-utilization": "0.80",
+          "--max_model_len": "10240",
+          "--max-num-batched-tokens": "10240"
+        },
+        "graph": [
+          "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[5,10,15,20],\"max_cudagraph_capture_size\":20}"
+        ],
+        "by_concurrency": {
+          "1": {
+            "num_speculative_tokens": 4,
+            "cudagraph_capture_sizes": [
+              5,
+              10,
+              15,
+              20
+            ],
+            "max_cudagraph_capture_size": 20
+          },
+          "2": {
+            "num_speculative_tokens": 3,
+            "cudagraph_capture_sizes": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "max_cudagraph_capture_size": 16
+          },
+          "3": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3,
+              6,
+              9
+            ],
+            "max_cudagraph_capture_size": 9
+          },
+          "4": {
+            "num_speculative_tokens": 1,
+            "cudagraph_capture_sizes": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "max_cudagraph_capture_size": 8
+          },
+          "4_k2": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "max_cudagraph_capture_size": 12
+          }
+        }
+      },
+      "bench": {
+        "input_len": 2048,
+        "output_len": 2048,
+        "num_prompts": 10,
+        "num_prompts_c4": 16,
+        "num_warmups": 4,
+        "ignore_eos": true,
+        "temperature": 0
+      },
+      "mm_bench": {
+        "output_len": 512,
+        "num_prompts": 16,
+        "num_prompts_c4": 16,
+        "num_warmups": 2,
+        "ignore_eos": true,
+        "temperature": 0
+      }
+    }
+  },
+  "Qwen3.6-27B-w8a8": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "PYTORCH_MUSA_ALLOC_CONF": "expandable_segments:False",
+        "VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.80",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=1",
+        "--max_model_len=16384",
+        "--max-num-batched-tokens=16384",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA",
+        "--generation-config=vllm",
+        "--override-generation-config={\"temperature\":0}",
+        "--default-chat-template-kwargs={\"enable_thinking\":false}",
+        "--disable-custom-all-reduce",
+        "--speculative-config={\"method\":\"mtp\",\"num_speculative_tokens\":2}"
+      ],
+      "graph": [
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[3,6,9,12],\"max_cudagraph_capture_size\":12}"
+      ],
+      "default_graph": true,
+      "language_only": {
+        "args_add": [
+          "--language-model-only"
+        ],
+        "replace_args": {
+          "--gpu-memory-utilization": "0.80",
+          "--max_model_len": "10240",
+          "--max-num-batched-tokens": "10240"
+        },
+        "graph": [
+          "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[5,10,15,20],\"max_cudagraph_capture_size\":20}"
+        ],
+        "by_concurrency": {
+          "1": {
+            "num_speculative_tokens": 4,
+            "cudagraph_capture_sizes": [
+              5,
+              10,
+              15,
+              20
+            ],
+            "max_cudagraph_capture_size": 20
+          },
+          "2": {
+            "num_speculative_tokens": 3,
+            "cudagraph_capture_sizes": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "max_cudagraph_capture_size": 16
+          },
+          "3": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3,
+              6,
+              9
+            ],
+            "max_cudagraph_capture_size": 9
+          },
+          "4": {
+            "num_speculative_tokens": 1,
+            "cudagraph_capture_sizes": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "max_cudagraph_capture_size": 8
+          },
+          "4_k2": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "max_cudagraph_capture_size": 12
+          }
+        }
+      },
+      "bench": {
+        "input_len": 2048,
+        "output_len": 2048,
+        "num_prompts": 10,
+        "num_prompts_c4": 16,
+        "num_warmups": 4,
+        "ignore_eos": true,
+        "temperature": 0
+      },
+      "mm_bench": {
+        "output_len": 512,
+        "num_prompts": 16,
+        "num_prompts_c4": 16,
+        "num_warmups": 2,
+        "ignore_eos": true,
+        "temperature": 0
+      }
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3.5-122B-A10B-bf16": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "PYTORCH_MUSA_ALLOC_CONF": "expandable_segments:False",
+        "VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS": "0",
+        "VLLM_S4000_UNQUANT_MOE_GEMV_MAX_M": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.85",
+        "--served-model-name=Model",
+        "--max_num_seqs=1",
+        "--max_model_len=4096",
+        "--max-num-batched-tokens=4096",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA",
+        "--generation-config=vllm",
+        "--override-generation-config={\"temperature\":0}",
+        "--default-chat-template-kwargs={\"enable_thinking\":false}",
+        "--disable-custom-all-reduce",
+        "--speculative-config={\"method\":\"mtp\",\"num_speculative_tokens\":1}"
+      ],
+      "graph": [
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[2,4,6,8],\"max_cudagraph_capture_size\":8}"
+      ],
+      "default_graph": true,
+      "language_only": {
+        "args_add": [
+          "--language-model-only"
+        ],
+        "graph": [
+          "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[2,4,6,8],\"max_cudagraph_capture_size\":8}"
+        ]
+      },
+      "bench": {
+        "input_len": 1024,
+        "output_len": 1024,
+        "num_prompts": 10,
+        "num_prompts_c4": 16,
+        "num_warmups": 4,
+        "ignore_eos": true,
+        "temperature": 0
+      },
+      "mm_bench": {
+        "output_len": 512,
+        "num_prompts": 16,
+        "num_prompts_c4": 16,
+        "num_warmups": 2,
+        "ignore_eos": true,
+        "temperature": 0
+      }
+    }
+  },
+  "DeepSeek-V4-Flash-w8a8": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+        "VLLM_USE_LITECCL": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.85",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=1",
+        "--max_model_len=2048",
+        "--max-num-batched-tokens=2048",
+        "--block-size=256",
+        "--tensor-parallel-size=8",
+        "--kv-cache-dtype=bfloat16",
+        "--trust-remote-code",
+        "--generation-config=vllm",
+        "--override-generation-config={\"temperature\":0}",
+        "--disable-custom-all-reduce",
+        "--speculative-config={\"method\":\"mtp\",\"num_speculative_tokens\":1}"
+      ],
+      "graph": [
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[2,4,6,8],\"max_cudagraph_capture_size\":8}"
+      ],
+      "default_graph": true,
+      "language_only": {},
+      "bench": {
+        "input_len": 256,
+        "output_len": 256,
+        "num_prompts": 3,
+        "num_warmups": 0,
+        "ignore_eos": false,
+        "temperature": 0
+      }
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+        "VLLM_USE_LITECCL": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.85",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=1",
+        "--max_model_len=10240",
+        "--max-num-batched-tokens=10240",
+        "--block-size=256",
+        "--tensor-parallel-size=8",
+        "--kv-cache-dtype=bfloat16",
+        "--trust-remote-code",
+        "--generation-config=vllm",
+        "--override-generation-config={\"temperature\":0}",
+        "--disable-custom-all-reduce",
+        "--speculative-config={\"method\":\"mtp\",\"num_speculative_tokens\":4}"
+      ],
+      "graph": [
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[5,10,15,20],\"max_cudagraph_capture_size\":20}"
+      ],
+      "default_graph": true,
+      "language_only": {
+        "replace_args": {
+          "--speculative-config": "{\"method\":\"mtp\",\"num_speculative_tokens\":4}"
+        },
+        "graph": [
+          "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[5,10,15,20],\"max_cudagraph_capture_size\":20}"
+        ]
+      },
+      "bench": {
+        "input_len": 2048,
+        "output_len": 2048,
+        "num_prompts": 10,
+        "num_warmups": 4,
+        "ignore_eos": true,
+        "temperature": 0
+      }
+    }
+  },
+  "Qwen3.8-27B": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "PYTORCH_MUSA_ALLOC_CONF": "expandable_segments:False",
+        "VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.80",
+        "--served-model-name=Model",
+        "--max_num_seqs=1",
+        "--max_model_len=10240",
+        "--max-num-batched-tokens=10240",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA",
+        "--generation-config=vllm",
+        "--override-generation-config={\"temperature\":0}",
+        "--default-chat-template-kwargs={\"enable_thinking\":false}",
+        "--disable-custom-all-reduce",
+        "--speculative-config={\"method\":\"mtp\",\"num_speculative_tokens\":5}"
+      ],
+      "graph": [
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[6,12,18,24],\"max_cudagraph_capture_size\":24}"
+      ],
+      "default_graph": true,
+      "language_only": {
+        "args_add": [
+          "--language-model-only"
+        ],
+        "replace_args": {
+          "--gpu-memory-utilization": "0.80",
+          "--max_model_len": "10240",
+          "--max-num-batched-tokens": "10240"
+        },
+        "graph": [
+          "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[5,10,15,20],\"max_cudagraph_capture_size\":20}"
+        ],
+        "by_concurrency": {
+          "1": {
+            "num_speculative_tokens": 5,
+            "cudagraph_capture_sizes": [
+              6,
+              12,
+              18,
+              24
+            ],
+            "max_cudagraph_capture_size": 24
+          },
+          "2": {
+            "num_speculative_tokens": 3,
+            "cudagraph_capture_sizes": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "max_cudagraph_capture_size": 16
+          },
+          "3": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3,
+              6,
+              9
+            ],
+            "max_cudagraph_capture_size": 9
+          },
+          "4": {
+            "num_speculative_tokens": 1,
+            "cudagraph_capture_sizes": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "max_cudagraph_capture_size": 8
+          },
+          "4_k2": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "max_cudagraph_capture_size": 12
+          }
+        }
+      },
+      "bench": {
+        "input_len": 2048,
+        "output_len": 2048,
+        "num_prompts": 10,
+        "num_prompts_c4": 16,
+        "num_warmups": 4,
+        "ignore_eos": true,
+        "temperature": 0
+      },
+      "mm_bench": {
+        "output_len": 512,
+        "num_prompts": 16,
+        "num_prompts_c4": 16,
+        "num_warmups": 2,
+        "ignore_eos": true,
+        "temperature": 0
+      }
+    },
+    "S5000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.75",
+        "--served-model-name=Model",
+        "--enforce-eager",
+        "--max_num_seqs=16",
+        "--block-size=64",
+        "--tensor-parallel-size=8"
+      ],
+      "graph": [
+        "--compilation_config.custom_ops=[\"all\"]"
+      ]
+    }
+  },
+  "Qwen3.8-27B-INT8": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "MTHREADS_VISIBLE_DEVICES": "0,1,2,3",
+        "LD_LIBRARY_PATH": "/usr/local/lib/python3.10/dist-packages/torch/lib:/usr/local/lib/python3.10/dist-packages/torch_musa/lib:/usr/local/lib/python3.10/dist-packages/z3/lib:/usr/local/lib/python3.10/dist-packages/tvm_ffi/lib:/usr/local/musa/lib:/usr/local/musa-5.2.0/lib:/usr/lib/x86_64-linux-gnu:/opt/tilelang_only/tilelang/lib:/opt/tilelang_only",
+        "VLLM_NCCL_SO_PATH": "/usr/local/musa/lib/libmccl.so",
+        "VLLM_USE_LITECCL": "0",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "TORCH_MUSA_ARCH_LIST": "22",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "VLLM_DISABLE_COMPILE_CACHE": "0",
+        "PYTORCH_MUSA_ALLOC_CONF": "expandable_segments:False",
+        "VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS": "0",
+        "PYTHONPATH": "/opt/tilelang_only"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.80",
+        "--served-model-name=Model",
+        "--max_num_seqs=1",
+        "--max_model_len=16384",
+        "--max-num-batched-tokens=16384",
+        "--block-size=32",
+        "--tensor-parallel-size=4",
+        "--attention-config.backend=FLASH_ATTN",
+        "--mm-encoder-attn-backend=TORCH_SDPA",
+        "--generation-config=vllm",
+        "--override-generation-config={\"temperature\":0}",
+        "--default-chat-template-kwargs={\"enable_thinking\":false}",
+        "--disable-custom-all-reduce",
+        "--speculative-config={\"method\":\"mtp\",\"num_speculative_tokens\":4}"
+      ],
+      "graph": [
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[5,10,15,20],\"max_cudagraph_capture_size\":20}"
+      ],
+      "default_graph": true,
+      "language_only": {
+        "args_add": [
+          "--language-model-only"
+        ],
+        "replace_args": {
+          "--gpu-memory-utilization": "0.80",
+          "--max_model_len": "10240",
+          "--max-num-batched-tokens": "10240"
+        },
+        "graph": [
+          "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[5,10,15,20],\"max_cudagraph_capture_size\":20}"
+        ],
+        "by_concurrency": {
+          "1": {
+            "num_speculative_tokens": 4,
+            "cudagraph_capture_sizes": [
+              5,
+              10,
+              15,
+              20
+            ],
+            "max_cudagraph_capture_size": 20
+          },
+          "2": {
+            "num_speculative_tokens": 3,
+            "cudagraph_capture_sizes": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "max_cudagraph_capture_size": 16
+          },
+          "3": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3,
+              6,
+              9
+            ],
+            "max_cudagraph_capture_size": 9
+          },
+          "4": {
+            "num_speculative_tokens": 1,
+            "cudagraph_capture_sizes": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "max_cudagraph_capture_size": 8
+          },
+          "4_k2": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "max_cudagraph_capture_size": 12
+          }
+        }
+      },
+      "bench": {
+        "input_len": 2048,
+        "output_len": 2048,
+        "num_prompts": 10,
+        "num_prompts_c4": 16,
+        "num_warmups": 4,
+        "ignore_eos": true,
+        "temperature": 0
+      },
+      "mm_bench": {
+        "output_len": 512,
+        "num_prompts": 16,
+        "num_prompts_c4": 16,
+        "num_warmups": 2,
+        "ignore_eos": true,
+        "temperature": 0
+      }
+    }
+  },
+  "MiniMax-M2.7-Quark-W8A8-INT8": {
+    "S4000": {
+      "envs": {
+        "MUSA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "MTHREADS_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+        "LD_LIBRARY_PATH": "/usr/local/lib/python3.10/dist-packages/torch/lib:/usr/local/lib/python3.10/dist-packages/torch_musa/lib:/usr/local/lib/python3.10/dist-packages/z3/lib:/usr/local/lib/python3.10/dist-packages/tvm_ffi/lib:/usr/local/musa/lib:/usr/local/musa-5.2.0/lib:/usr/lib/x86_64-linux-gnu:/opt/tilelang_only/tilelang/lib:/opt/tilelang_only",
+        "VLLM_NCCL_SO_PATH": "/usr/local/musa/lib/libmccl.so",
+        "VLLM_USE_LITECCL": "0",
+        "VLLM_USE_DEEP_GEMM_E8M0": "0",
+        "TORCH_MUSA_ARCH_LIST": "22",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "VLLM_DISABLE_COMPILE_CACHE": "0",
+        "PYTORCH_MUSA_ALLOC_CONF": "expandable_segments:False",
+        "VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS": "0",
+        "PYTHONPATH": "/opt/tilelang_only",
+        "VLLM_USE_BREAKABLE_CUDAGRAPH": "0",
+        "VLLM_INT8_MUTLASS_W8A8": "0",
+        "VLLM_MUSA_INT8_MOE_GEMV": "1"
+      },
+      "args": [
+        "--gpu-memory-utilization=0.80",
+        "--served-model-name=Model",
+        "--dtype=bfloat16",
+        "--quantization=quark",
+        "--max_num_seqs=1",
+        "--max_model_len=4096",
+        "--max-num-batched-tokens=1024",
+        "--block-size=32",
+        "--tensor-parallel-size=8",
+        "--linear-backend=tilelang",
+        "--moe-backend=tilelang",
+        "--attention-config.backend=FLASH_ATTN",
+        "--disable-custom-all-reduce",
+        "--speculative-config={\"method\":\"eagle3\",\"model\":\"/data/nfs_shared/models/MiniMax-M2.7-Eagle3\",\"num_speculative_tokens\":4,\"draft_tensor_parallel_size\":8}"
+      ],
+      "graph": [
+        "--compilation-config={\"mode\":\"VLLM_COMPILE\",\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"custom_ops\":[\"all\"],\"cudagraph_capture_sizes\":[8],\"max_cudagraph_capture_size\":8}"
+      ],
+      "default_graph": true,
+      "language_only": {
+        "args_add": [
+          "--language-model-only"
+        ],
+        "by_concurrency": {
+          "1": {
+            "num_speculative_tokens": 2,
+            "cudagraph_capture_sizes": [
+              3
+            ],
+            "max_cudagraph_capture_size": 3
+          },
+          "4": {
+            "num_speculative_tokens": 1,
+            "cudagraph_capture_sizes": [
+              8
+            ],
+            "max_cudagraph_capture_size": 8
+          },
+          "1_nomtp": {
+            "num_speculative_tokens": 0,
+            "cudagraph_capture_sizes": [
+              1
+            ],
+            "max_cudagraph_capture_size": 1
+          },
+          "4_nomtp": {
+            "num_speculative_tokens": 0,
+            "cudagraph_capture_sizes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "max_cudagraph_capture_size": 4
+          }
+        }
+      },
+      "bench": {
+        "input_len": 2048,
+        "output_len": 2048,
+        "num_prompts": 10,
+        "num_prompts_c4": 16,
+        "num_warmups": 4,
+        "ignore_eos": true,
+        "temperature": 0
+      }
+    }
+  }
+}
