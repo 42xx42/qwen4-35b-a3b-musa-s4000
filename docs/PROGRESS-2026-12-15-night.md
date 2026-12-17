@@ -166,3 +166,28 @@ python3 /root/autodl-tmp/remote_serve_native.py
 - 长上下文（max_len 4096，prompt >2048 token）测 QSA topk 真正筛选时的正确性
 - 并发：max-num-seqs 8 + capture sizes 加 8；查 n=4 反而变慢的原因
 - 剩余瓶颈（cudagraph 后每步 ~55-75ms，仍离带宽上限 4.3ms 差 ~15x）：kernel 效率（MoE GEMV / QSA / GDN / hc 的 MUSA Triton/TileLang 实现）
+
+---
+
+# 2026-12-18 凌晨（续）：长上下文验证 + 并发调优 + 选择性 offload
+
+## ① 长上下文 QSA 正确性（已做）
+- 配置：MAX_LEN=4096, --max-num-batched-tokens 512, --kv-cache-memory 512MiB（1GiB 时 prefill 1100 token 就 OOM：GDN chunked prefill 峰值内存 + MUSA 显存紧）
+- needle 测试（filler 中间埋 "secret code: 7391"，问答案）：prompt 226 / 1176 / 2506 / 3266 tokens 全部正确答出 7391 ✅（2506/3266 > indexer_budget 2048，真正触发了 QSA topk 块筛选 → QSA 语义正确）
+- 注：长上下文 prefill 很慢（3266 token 约 26s~89s，取决于 profile），decode 正常
+
+## ② 并发调优（已做）
+- 之前 n=4 变慢的原因：spec=1 下 decode 每步 token 数 = 请求数×2，capture_sizes [1,2,4] 只捕获到 M=2,4（覆盖 1~2 并发），4 并发走 eager 回退
+- 另外 KV cache 512MiB 只有 4 个 1056-token 块（主模型+draft 各占块）→ 只能并发 2
+- 修复：offload 26（实际 26.37GiB）+ kv 1GiB（10,360 tokens）+ capture [1,2,4,8]（捕获 M=2,4,8）+ max-num-seqs 8
+- 结果（Profile T）：n=1 12.0 / n=2 21.6 / n=4 22.1 / n=8 聚合 26.9 tok/s（并发随 KV 放开而提升）
+- 显存上限：kv 2GiB OOM；kv 1GiB 可
+
+## ③ 显存/offload 优化（新发现，单流大提升）
+- `--cpu-offload-params ngram_embedding` 选择性 offload：只把 PLE n-gram 表（19.07GiB，每 token 只查几行，冷）放 CPU，其余权重全上 GPU（36.89GiB）→ 单流从 12~14 提到 **18.3~23.1 tok/s**
+- 代价：GPU 显存更紧 → 只能 capture [1,2] + kv 512MiB（并发停在 ~19 聚合）；capture [1,2,4] / [1,2,4,8] 在 capture 阶段 OOM
+- Profile S 验证：质量测试全过（fact/math/counting/needle/zh/para），长上下文 needle 226/1176/2506/3266 全对（7391）
+- 两个推荐 profile：
+  - **Profile S（单流）**：`OFFLOAD_GB=30 MAX_LEN=4096 GEMV=1` + `--compilation-config {"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1,2]} --max-num-seqs 4 --gpu-memory-utilization 0.94 --kv-cache-memory 536870912 --max-num-batched-tokens 512 --cpu-offload-params ngram_embedding --speculative-config {"method":"mtp","num_speculative_tokens":1}` → 单流 18~23 tok/s；注意启动在显存边缘（偶发 capture OOM，失败可把 kv 降到 384~448MiB 或再加一个 offload 层）
+  - **Profile T（吞吐）**：`OFFLOAD_GB=26 MAX_LEN=4096 GEMV=1` + `--compilation-config {"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1,2,4,8]} --max-num-seqs 8 --gpu-memory-utilization 0.94 --kv-cache-memory 1073741824 --max-num-batched-tokens 512 --speculative-config {"method":"mtp","num_speculative_tokens":1}` → n=8 聚合 26.9 tok/s，单流 12~14
+- 观察：Profile S 下长上下文 prefill 明显慢于 Profile T（3266 token 89s vs 26s），原因未查明（可能与 capture 尺寸/显存紧张有关，待查）
