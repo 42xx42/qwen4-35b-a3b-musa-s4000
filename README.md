@@ -62,6 +62,29 @@ python3 /root/autodl-tmp/remote_serve_native.py
 ```
 初始化约 3.5 分钟（主模型加载 ~55s + 捕获 2 图 + draft 模型加载 + draft 图捕获）。tokenizer 无 chat template，用 `/v1/completions`。
 
+## 已验证的两个 Profile（2026-12-18 凌晨）
+
+**Profile T（默认推荐，吞吐+长上下文）**
+```bash
+EAGER=0 OFFLOAD_GB=28 MAX_LEN=4096 GEMV=1 \
+EXTRA_ARGS='--compilation-config {"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1,2,4,8]} --max-num-seqs 8 --gpu-memory-utilization 0.94 --kv-cache-memory 1073741824 --max-num-batched-tokens 512 --speculative-config {"method":"mtp","num_speculative_tokens":1}' \
+python3 /root/autodl-tmp/remote_serve_native.py
+```
+- 实际 offload 28.05 GiB，GPU 权重 27.92 GiB；KV 10,360 tokens
+- 单流 12.6~15.1 tok/s；并发 n=2 22.1 / n=4 26.9 / n=8 聚合 28.4 tok/s
+- prefill：202 tok 2.5s、1152 tok 9.6s；长上下文 needle 到 3266 token 全对（>2048 触发 QSA 块筛选）
+
+**Profile S（单流 decode 最快，但 prefill 慢 ~3 倍、并发不涨）**
+```bash
+EAGER=0 OFFLOAD_GB=30 MAX_LEN=4096 GEMV=1 \
+EXTRA_ARGS='--compilation-config {"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1,2]} --max-num-seqs 4 --gpu-memory-utilization 0.94 --kv-cache-memory 536870912 --max-num-batched-tokens 512 --cpu-offload-params ngram_embedding --speculative-config {"method":"mtp","num_speculative_tokens":1}' \
+python3 /root/autodl-tmp/remote_serve_native.py
+```
+- 只 offload PLE n-gram 表（19.07 GiB，冷表），GPU 权重 36.89 GiB → decode 18.3~23.1 tok/s
+- 但显存贴边（~200MB 余量）：prefill 202 tok 5.8s / 1152 tok 31s；capture 稍大即 OOM；启动偶发失败可降 kv-cache-memory 到 384~448MiB
+
+**prefill 速度规律**：512 token chunk + ~2GB 以上显存余量时最快；chunk=1024 或余量不足（<300MB）时 prefill 慢 3 倍（torch_musa 分配器反复向驱动申请释放）。
+
 ## 待办（下一步）
 
 1. **长上下文 QSA 正确性**：`MAX_LEN=4096` + prompt >2048 token（> block_topk=512 blocks×4），验证稀疏筛选是否正确（目前只测了 ≤2048 的短上下文）。
