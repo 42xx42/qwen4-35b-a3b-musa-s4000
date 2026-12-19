@@ -89,7 +89,7 @@ python3 /root/autodl-tmp/remote_serve_native.py
 
 1. ~~长上下文 QSA 正确性~~（已完成，见上：needle 到 3266 token 全对）。
 2. ~~并发~~（已完成：spec=1 下 capture sizes 需覆盖 请求数×2；Profile T 并发 n=8 聚合 28.4 tok/s）。
-3. **Profile S 的 prefill 提速**：Profile S 单流 decode 18~23 tok/s，但显存余量仅 ~200MB，prefill 202 tok 5.8s / 1152 tok 31s（Profile T 2.5s / 9.6s）。待验证：① 减小 `max-num-batched-tokens`（256/128）能否避开分配器抖动；② 通用 `--cpu-offload-gb 22/24` 把 GPU 权重降到 34/32GiB、余量提到 ~3GB 时的 decode/prefill 折中。
+3. **Profile S 的 prefill 提速（2026-12-19 复测：已排除调参可能）**：S 单流 decode 18~23 tok/s，prefill ~26ms/token（202 tok 5.2s / 1152 tok 30s / 3242 tok 88s）。复测发现：① `max-num-batched-tokens` 256 与 512 完全一致；② Profile T 原样在 047 机复测 decode 只有 8.0~8.2 tok/s、prefill 与 S 一样慢（日志中 12.6~15.1 / 2.5s / 9.6s 未复现）；③ S 空闲余量 3.7GB，T 4.0GB，prefill 不随余量变化 → 慢在 kernel/build 层，不是分配器抖动。④ S 想放开并发（capture[1,2,4,8]+kv1G+seqs8）在引擎初始化阶段 OOM 失败。**当前最终可用配置 = Profile S**（按今天实测全面优于 T）。
 4. **继续压 kernel**：cudagraph 后每步 ~55–75 ms，离带宽上限（~4.3 ms/token @768GB/s、激活权重 ~3.3GB）还差 ~15x。剖析（eager, 16 步平均，每步 152ms）：mlp(MoE+shared) 62.5ms、attn_full(QSA,10层) 27ms、attn_linear(GDN,30层) 24ms、hc mix 36.5ms、ple 3.3ms。剩余空间在 MUSA 上的 MoE GEMV / QSA / GDN / hc kernel 实现。
 5. 参考：社区另有一份 INT4 W4A16 方案（`flyiot/Qwen4-35B-A3B-INT4-MUSA`，单流 7.6 tok/s），其 QSA topk 回退有复读 bug；本方案未复现该复读。
 
