@@ -18,7 +18,7 @@
 并发（spec=2, max-num-seqs=4, capture [1,2,4]）：n=1 13.6、n=2 聚合 19.9、n=4 聚合 17.6 tok/s。
 
 质量抽测（greedy, temp=0）：`The capital of France is` → `Paris...`；`2+3=` → `5`；计数 1..50 正确；needle `7391` 正确；中文 `北京...`；段落连贯。
-注意：QSA topk 只在上下文超过 `indexer_budget=2048` token 后才真正筛选块，长上下文正确性**尚未测**（见"待办"）。
+注意：QSA topk 只在上下文超过 `indexer_budget=2048` token 后才真正筛选块；长上下文已用 needle 验证：prompt 226 / 1176 / 2506 / 3266 token 全部正确答出埋入的 7391（2506/3266 真正触发块筛选 → QSA 语义正确）。
 
 ## 为什么这么折腾（关键坑）
 
@@ -87,10 +87,11 @@ python3 /root/autodl-tmp/remote_serve_native.py
 
 ## 待办（下一步）
 
-1. **长上下文 QSA 正确性**：`MAX_LEN=4096` + prompt >2048 token（> block_topk=512 blocks×4），验证稀疏筛选是否正确（目前只测了 ≤2048 的短上下文）。
-2. **并发**：n=4 聚合反而低于 n=2（17.6 vs 19.9）的原因；试 `max-num-seqs 8` + `cudagraph_capture_sizes` 加 8。
-3. **继续压 kernel**：cudagraph 后每步 ~55–75 ms，离带宽上限（~4.3 ms/token @768GB/s、激活权重 ~3.3GB）还差 ~15x。剖析（eager, 16 步平均，每步 152ms）：mlp(MoE+shared) 62.5ms、attn_full(QSA,10层) 27ms、attn_linear(GDN,30层) 24ms、hc mix 36.5ms、ple 3.3ms。剩余空间在 MUSA 上的 MoE GEMV / QSA / GDN / hc kernel 实现。
-4. 参考：社区另有一份 INT4 W4A16 方案（`flyiot/Qwen4-35B-A3B-INT4-MUSA`，单流 7.6 tok/s），其 QSA topk 回退有复读 bug；本方案未复现该复读。
+1. ~~长上下文 QSA 正确性~~（已完成，见上：needle 到 3266 token 全对）。
+2. ~~并发~~（已完成：spec=1 下 capture sizes 需覆盖 请求数×2；Profile T 并发 n=8 聚合 28.4 tok/s）。
+3. **Profile S 的 prefill 提速**：Profile S 单流 decode 18~23 tok/s，但显存余量仅 ~200MB，prefill 202 tok 5.8s / 1152 tok 31s（Profile T 2.5s / 9.6s）。待验证：① 减小 `max-num-batched-tokens`（256/128）能否避开分配器抖动；② 通用 `--cpu-offload-gb 22/24` 把 GPU 权重降到 34/32GiB、余量提到 ~3GB 时的 decode/prefill 折中。
+4. **继续压 kernel**：cudagraph 后每步 ~55–75 ms，离带宽上限（~4.3 ms/token @768GB/s、激活权重 ~3.3GB）还差 ~15x。剖析（eager, 16 步平均，每步 152ms）：mlp(MoE+shared) 62.5ms、attn_full(QSA,10层) 27ms、attn_linear(GDN,30层) 24ms、hc mix 36.5ms、ple 3.3ms。剩余空间在 MUSA 上的 MoE GEMV / QSA / GDN / hc kernel 实现。
+5. 参考：社区另有一份 INT4 W4A16 方案（`flyiot/Qwen4-35B-A3B-INT4-MUSA`，单流 7.6 tok/s），其 QSA topk 回退有复读 bug；本方案未复现该复读。
 
 ## 声明
 
