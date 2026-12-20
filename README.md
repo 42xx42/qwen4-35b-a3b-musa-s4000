@@ -85,6 +85,15 @@ python3 /root/autodl-tmp/remote_serve_native.py
 
 **prefill 速度规律**：512 token chunk + ~2GB 以上显存余量时最快；chunk=1024 或余量不足（<300MB）时 prefill 慢 3 倍（torch_musa 分配器反复向驱动申请释放）。
 
+## 2026-12-20：QSA prefill 提速 2.6~3.2x（warps=4）+ 300k 上下文摸底
+
+- **prefill 慢的根因**（分段计时）：1152 token 的 prefill（chunk 512×2+120）里 QSA 10 层 full attention 占 11.2/12.6/4.0 s，MoE 0.23s、GDN 0.24s；indexer 仅 1~5ms → 几乎全部时间在 `qsa_sparse_paged_attention` Triton kernel。
+- **根因之根因**：MUSA 上 Triton `tl.dot` bf16 只有 ~3.2 TFLOPS（`torch.mm` 36.5 TFLOPS），QSA kernel 默认 prefill 分支 `num_warps=2` → 270ms/512 行；独立微基准扫参 `block_n=64, splits=1, warps=4` → **55ms（4.9x）**。
+- **补丁** `patches/remote_patch_qsa_warps.py`：把 `qsa_sparse_paged_attention` 三个大 M 分支的 `partial_warps` 2→4（已打到实例，reference 快照同步）。
+- **实测**（Profile S，同配置）：prefill 202/1152/3242 tok：**5.25/30.2/88.1 s → 1.99/11.7/27.5 s**；decode 18.5/19.3/23.0 不变；longctx needle 226~3266 全对；decode 形状（rows=2）kernel 已 0.65ms/层，不是瓶颈。
+- **KV 记账实测**：`--kv-cache-memory 512MiB` → prefix caching 开 5,059 tokens（103.6KB/token），关 6,616 tokens（81.2KB/token）。81.2KB/token ≈ 40 层 × 2 kv heads × 256 × 2 × 2B（**uniform 页：30 层 GDN 也被分了 KV 页**，实际只需 10 层 ~20.5KB/token）。→ 300k KV 实际需要 ~6-7GiB，但按现记账要 23.2GiB（关 PC）/30.4GiB（开 PC），单卡 48GB 配 28~37GiB 权重装不下。
+- **结论**：4k 场景 prefill 已可用（~8.5ms/token）；300k 需要 ① KV 记账瘦身（异质页/去 GDN 假 KV 页）或 ② 大量 offload 权重/INT4 权重 或 ③ 多卡；QSA kernel 还可继续压（torch/SDPA 稠密路径 0.4ms vs 55ms，差距仍在）。
+
 ## 待办（下一步）
 
 1. ~~长上下文 QSA 正确性~~（已完成，见上：needle 到 3266 token 全对）。

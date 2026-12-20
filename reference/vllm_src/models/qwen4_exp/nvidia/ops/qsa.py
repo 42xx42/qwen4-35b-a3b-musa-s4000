@@ -884,11 +884,11 @@ def qsa_sparse_paged_attention(
     elif base_programs < 32:
         block_n, target_splits, partial_warps = 16, 32, 4
     elif base_programs <= 256:
-        block_n, target_splits, partial_warps = 64, 8, 2
+        block_n, target_splits, partial_warps = 64, 8, 4  # WARPS4_PATCH
     elif base_programs <= 512:
-        block_n, target_splits, partial_warps = 64, 4, 2
+        block_n, target_splits, partial_warps = 64, 4, 4  # WARPS4_PATCH
     else:
-        block_n, target_splits, partial_warps = 64, 1, 2
+        block_n, target_splits, partial_warps = 64, 1, 4  # WARPS4_PATCH
 
     num_tiles = triton.cdiv(logical_indices.shape[1], block_n)
     # Avoid empty splits when the selection width is smaller than the profile.
