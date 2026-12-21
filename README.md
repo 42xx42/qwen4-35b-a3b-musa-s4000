@@ -94,6 +94,14 @@ python3 /root/autodl-tmp/remote_serve_native.py
 - **KV 记账实测**：`--kv-cache-memory 512MiB` → prefix caching 开 5,059 tokens（103.6KB/token），关 6,616 tokens（81.2KB/token）。81.2KB/token ≈ 40 层 × 2 kv heads × 256 × 2 × 2B（**uniform 页：30 层 GDN 也被分了 KV 页**，实际只需 10 层 ~20.5KB/token）。→ 300k KV 实际需要 ~6-7GiB，但按现记账要 23.2GiB（关 PC）/30.4GiB（开 PC），单卡 48GB 配 28~37GiB 权重装不下。
 - **结论**：4k 场景 prefill 已可用（~8.5ms/token）；300k 需要 ① KV 记账瘦身（异质页/去 GDN 假 KV 页）或 ② 大量 offload 权重/INT4 权重 或 ③ 多卡；QSA kernel 还可继续压（torch/SDPA 稠密路径 0.4ms vs 55ms，差距仍在）。
 
+## 2026-12-21：300k 上下文单卡可行性（通过）
+
+- 配置：`--cpu-offload-gb 52 --cpu-offload-params ngram_embedding experts`（offload 49.19GiB：ngram 19.07 + 全部专家 30.1）→ GPU 权重仅 **6.78GiB**；`--max-model-len 327680 --kv-cache-memory 8GiB --no-enable-prefix-caching --max-num-batched-tokens 512` + capture[1,2] + MTP。
+- 日志：`GPU KV cache size: 358,400 tokens, Maximum concurrency for 327,680 tokens per request: 1.09x`（**23.4KB/token**，= 10 层 QSA KV 20.5KB + indexer 3KB；注意 MAX_LEN=4096 时是 81.2KB/token，差异原因待查）；启动后显存 used 28.6GiB / 47.9GiB。
+- 速度（专家全在 CPU 走 PCIe）：decode **8.65/11.14/13.31 tok/s**；prefill 202→3.4s、1152→9.5s、7066→35.7s、14096→66.9s（~4.8ms/token）；needle 7066/14096 全对。
+- 推算 300k prefill ≈ 24 分钟（QSA 再快 5~10x 才实用）；300k 下 decode 未实测（预计 8~13 tok/s）。
+- 运维注记：AutoDL 克隆到新机后数据盘可能不会自动拷贝（数据盘 0%），可用控制台「跨实例拷贝数据」从源实例拷 `/root/autodl-tmp/*`（实测 207MB/s）。
+
 ## 待办（下一步）
 
 1. ~~长上下文 QSA 正确性~~（已完成，见上：needle 到 3266 token 全对）。
