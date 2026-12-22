@@ -115,3 +115,4 @@ python3 /root/autodl-tmp/remote_serve_native.py
 - 原始权重来自 HuggingFace；本仓库只含脚本、补丁与文档，不含权重。
 - 仓库不含任何账号凭据/Token（`tools/s4000_conn.example.py` 为占位模板）。
 - 依赖的 vLLM 源码为 Apache-2.0，`reference/vllm_src/` 为打补丁后的快照，仅作对照参考。
+- 本仓库以 Apache-2.0 许可发布（见 `LICENSE`）。
